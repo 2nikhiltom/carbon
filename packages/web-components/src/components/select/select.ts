@@ -194,9 +194,9 @@ class CDSSelect extends FormAssociatedMixin(LitElement) {
           : false
       );
 
-    this._hasAILabel = Boolean(hasContent);
+    this._hasAILabel = hasContent.length > 0;
     this.setAttribute('slug', `${this._hasAILabel}`);
-    (hasContent[0] as HTMLElement).setAttribute('size', 'mini');
+    (hasContent[0] as HTMLElement | undefined)?.setAttribute('size', 'mini');
     this.requestUpdate();
   }
 

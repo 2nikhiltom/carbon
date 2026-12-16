@@ -426,6 +426,21 @@ describe('cds-select', () => {
     });
   });
 
+  it('should not throw when the AI label slot becomes empty', async () => {
+    const el = await fixture(html`
+      <cds-select label-text="With AI">
+        <cds-ai-label slot="ai-label"></cds-ai-label>
+        <cds-select-item value="1">One</cds-select-item>
+      </cds-select>
+    `);
+    await el.updateComplete;
+
+    el.querySelector('cds-ai-label').remove();
+    const slot = el.shadowRoot.querySelector('slot[name="ai-label"]');
+    expect(() => el._handleAILabelSlotChange({ target: slot })).to.not.throw();
+    expect(el._hasAILabel).to.be.false;
+  });
+
   it('should prioritize disabled over readOnly when both are true', async () => {
     const el = await fixture(html`
       <cds-select disabled readonly label-text="Select">
